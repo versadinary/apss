@@ -142,7 +142,7 @@ module processor_system (
 
   lsu lsu_main (
       .clk_i(sysclk),
-      .rst_i(rst),
+      .rst_i(rst | rst_bl),
       .core_req_i(lsu_core_req),
       .core_we_i(lsu_core_we),
       .core_size_i(lsu_core_mem_size),
@@ -225,7 +225,7 @@ module processor_system (
 
   timer_sb_ctrl timer (
       .clk_i(sysclk),
-      .rst_i(rst_bl),
+      .rst_i(rst),
       .req_i(req & ohe[TIMER_ADDR_HIGH]),
       .write_enable_i(periph_write_enable),
       .addr_i({8'd0, periph_mem_addr[23:0]}),
@@ -304,7 +304,7 @@ module processor_system (
 
 
 
-  always @(*) begin
+  always_comb begin
     case (periph_mem_addr[31:24])
       DMEM_ADDR_HIGH: lsu_rd = dmem_rd;
       HEX_ADDR_HIGH: lsu_rd = hex_rd;
