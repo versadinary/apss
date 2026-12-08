@@ -9,7 +9,6 @@ module test_sb_ctrl (
     output logic        ready_o
 );
 
-    
 
     logic write_request;
     assign write_request = req_i & write_enable_i;
@@ -17,7 +16,7 @@ module test_sb_ctrl (
     logic [31:0] controller_registers [8];
 
     logic [2:0] delay;
-    
+
     logic waiting_done;
     assign waiting_done = (delay == 7);
 
@@ -25,14 +24,16 @@ module test_sb_ctrl (
 
     always_ff @ (posedge clk_i) begin
         if (rst_i) was_request <= 1'b0;
-        else if (req_i) was_request <= 1'b1;
-        else if (waiting_done) was_request <= 1'b0;
+        else begin
+           if (waiting_done) was_request <= 1'b0;
+           else if (req_i) was_request <= 1'b1;
+        end
     end
 
     assign ready_o = was_request & waiting_done;
 
     always_ff @ (posedge clk_i) begin
-        if (rst_i) delay <= 4'd0;
+        if (rst_i) delay <= 3'd0;
         else begin
             if (was_request) delay <= delay + 1;
             if (waiting_done) delay <= 3'd0;

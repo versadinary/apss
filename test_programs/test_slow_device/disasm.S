@@ -29,7 +29,7 @@ Disassembly of section .text:
 00000040 <_main_call>:
   40:	00000513          	li	a0,0
   44:	00000593          	li	a1,0
-  48:	138000ef          	jal	180 <main>
+  48:	3b0000ef          	jal	3f8 <main>
 
 0000004c <_endless_loop>:
   4c:	0000006f          	j	4c <_endless_loop>
@@ -116,7 +116,7 @@ Disassembly of section .text:
  178:	03010113          	add	sp,sp,48
  17c:	00008067          	ret
 
-00000180 <main>:
+00000180 <sequential_write_delay>:
  180:	ff010113          	add	sp,sp,-16
  184:	00112623          	sw	ra,12(sp)
  188:	00812423          	sw	s0,8(sp)
@@ -159,54 +159,144 @@ Disassembly of section .text:
  21c:	100007b7          	lui	a5,0x10000
  220:	0ff00713          	li	a4,255
  224:	00e7ae23          	sw	a4,28(a5) # 1000001c <_gbl_ptr+0xffff81c>
- 228:	3e800513          	li	a0,1000
- 22c:	f11ff0ef          	jal	13c <delay>
- 230:	100007b7          	lui	a5,0x10000
- 234:	0007a703          	lw	a4,0(a5) # 10000000 <_gbl_ptr+0xffff800>
- 238:	00e02023          	sw	a4,0(zero) # 0 <_start>
- 23c:	0fa00513          	li	a0,250
- 240:	efdff0ef          	jal	13c <delay>
- 244:	100007b7          	lui	a5,0x10000
- 248:	0047a703          	lw	a4,4(a5) # 10000004 <_gbl_ptr+0xffff804>
- 24c:	00e02023          	sw	a4,0(zero) # 0 <_start>
- 250:	0fa00513          	li	a0,250
- 254:	ee9ff0ef          	jal	13c <delay>
- 258:	100007b7          	lui	a5,0x10000
- 25c:	0087a703          	lw	a4,8(a5) # 10000008 <_gbl_ptr+0xffff808>
- 260:	00e02023          	sw	a4,0(zero) # 0 <_start>
- 264:	0fa00513          	li	a0,250
- 268:	ed5ff0ef          	jal	13c <delay>
- 26c:	100007b7          	lui	a5,0x10000
- 270:	00c7a703          	lw	a4,12(a5) # 1000000c <_gbl_ptr+0xffff80c>
- 274:	00e02023          	sw	a4,0(zero) # 0 <_start>
- 278:	0fa00513          	li	a0,250
- 27c:	ec1ff0ef          	jal	13c <delay>
- 280:	100007b7          	lui	a5,0x10000
- 284:	0107a703          	lw	a4,16(a5) # 10000010 <_gbl_ptr+0xffff810>
- 288:	00e02023          	sw	a4,0(zero) # 0 <_start>
- 28c:	0fa00513          	li	a0,250
- 290:	eadff0ef          	jal	13c <delay>
- 294:	100007b7          	lui	a5,0x10000
- 298:	0147a703          	lw	a4,20(a5) # 10000014 <_gbl_ptr+0xffff814>
- 29c:	00e02023          	sw	a4,0(zero) # 0 <_start>
- 2a0:	0fa00513          	li	a0,250
- 2a4:	e99ff0ef          	jal	13c <delay>
- 2a8:	100007b7          	lui	a5,0x10000
- 2ac:	0187a703          	lw	a4,24(a5) # 10000018 <_gbl_ptr+0xffff818>
- 2b0:	00e02023          	sw	a4,0(zero) # 0 <_start>
- 2b4:	0fa00513          	li	a0,250
- 2b8:	e85ff0ef          	jal	13c <delay>
- 2bc:	100007b7          	lui	a5,0x10000
- 2c0:	01c7a703          	lw	a4,28(a5) # 1000001c <_gbl_ptr+0xffff81c>
- 2c4:	00e02023          	sw	a4,0(zero) # 0 <_start>
- 2c8:	0fa00513          	li	a0,250
- 2cc:	e71ff0ef          	jal	13c <delay>
- 2d0:	00000793          	li	a5,0
- 2d4:	00078513          	mv	a0,a5
- 2d8:	00c12083          	lw	ra,12(sp)
- 2dc:	00812403          	lw	s0,8(sp)
- 2e0:	01010113          	add	sp,sp,16
- 2e4:	00008067          	ret
+ 228:	00000013          	nop
+ 22c:	00c12083          	lw	ra,12(sp)
+ 230:	00812403          	lw	s0,8(sp)
+ 234:	01010113          	add	sp,sp,16
+ 238:	00008067          	ret
+
+0000023c <sequential_read_delay>:
+ 23c:	ff010113          	add	sp,sp,-16
+ 240:	00112623          	sw	ra,12(sp)
+ 244:	00812423          	sw	s0,8(sp)
+ 248:	01010413          	add	s0,sp,16
+ 24c:	100007b7          	lui	a5,0x10000
+ 250:	0007a703          	lw	a4,0(a5) # 10000000 <_gbl_ptr+0xffff800>
+ 254:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 258:	0fa00513          	li	a0,250
+ 25c:	ee1ff0ef          	jal	13c <delay>
+ 260:	100007b7          	lui	a5,0x10000
+ 264:	0047a703          	lw	a4,4(a5) # 10000004 <_gbl_ptr+0xffff804>
+ 268:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 26c:	0fa00513          	li	a0,250
+ 270:	ecdff0ef          	jal	13c <delay>
+ 274:	100007b7          	lui	a5,0x10000
+ 278:	0087a703          	lw	a4,8(a5) # 10000008 <_gbl_ptr+0xffff808>
+ 27c:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 280:	0fa00513          	li	a0,250
+ 284:	eb9ff0ef          	jal	13c <delay>
+ 288:	100007b7          	lui	a5,0x10000
+ 28c:	00c7a703          	lw	a4,12(a5) # 1000000c <_gbl_ptr+0xffff80c>
+ 290:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 294:	0fa00513          	li	a0,250
+ 298:	ea5ff0ef          	jal	13c <delay>
+ 29c:	100007b7          	lui	a5,0x10000
+ 2a0:	0107a703          	lw	a4,16(a5) # 10000010 <_gbl_ptr+0xffff810>
+ 2a4:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 2a8:	0fa00513          	li	a0,250
+ 2ac:	e91ff0ef          	jal	13c <delay>
+ 2b0:	100007b7          	lui	a5,0x10000
+ 2b4:	0147a703          	lw	a4,20(a5) # 10000014 <_gbl_ptr+0xffff814>
+ 2b8:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 2bc:	0fa00513          	li	a0,250
+ 2c0:	e7dff0ef          	jal	13c <delay>
+ 2c4:	100007b7          	lui	a5,0x10000
+ 2c8:	0187a703          	lw	a4,24(a5) # 10000018 <_gbl_ptr+0xffff818>
+ 2cc:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 2d0:	0fa00513          	li	a0,250
+ 2d4:	e69ff0ef          	jal	13c <delay>
+ 2d8:	100007b7          	lui	a5,0x10000
+ 2dc:	01c7a703          	lw	a4,28(a5) # 1000001c <_gbl_ptr+0xffff81c>
+ 2e0:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 2e4:	0fa00513          	li	a0,250
+ 2e8:	e55ff0ef          	jal	13c <delay>
+ 2ec:	00000013          	nop
+ 2f0:	00c12083          	lw	ra,12(sp)
+ 2f4:	00812403          	lw	s0,8(sp)
+ 2f8:	01010113          	add	sp,sp,16
+ 2fc:	00008067          	ret
+
+00000300 <sequential_write_nodelay>:
+ 300:	ff010113          	add	sp,sp,-16
+ 304:	00812623          	sw	s0,12(sp)
+ 308:	01010413          	add	s0,sp,16
+ 30c:	100007b7          	lui	a5,0x10000
+ 310:	01200713          	li	a4,18
+ 314:	00e7a023          	sw	a4,0(a5) # 10000000 <_gbl_ptr+0xffff800>
+ 318:	100007b7          	lui	a5,0x10000
+ 31c:	03400713          	li	a4,52
+ 320:	00e7a223          	sw	a4,4(a5) # 10000004 <_gbl_ptr+0xffff804>
+ 324:	100007b7          	lui	a5,0x10000
+ 328:	05600713          	li	a4,86
+ 32c:	00e7a423          	sw	a4,8(a5) # 10000008 <_gbl_ptr+0xffff808>
+ 330:	100007b7          	lui	a5,0x10000
+ 334:	07800713          	li	a4,120
+ 338:	00e7a623          	sw	a4,12(a5) # 1000000c <_gbl_ptr+0xffff80c>
+ 33c:	100007b7          	lui	a5,0x10000
+ 340:	09a00713          	li	a4,154
+ 344:	00e7a823          	sw	a4,16(a5) # 10000010 <_gbl_ptr+0xffff810>
+ 348:	100007b7          	lui	a5,0x10000
+ 34c:	0bc00713          	li	a4,188
+ 350:	00e7aa23          	sw	a4,20(a5) # 10000014 <_gbl_ptr+0xffff814>
+ 354:	100007b7          	lui	a5,0x10000
+ 358:	0de00713          	li	a4,222
+ 35c:	00e7ac23          	sw	a4,24(a5) # 10000018 <_gbl_ptr+0xffff818>
+ 360:	100007b7          	lui	a5,0x10000
+ 364:	0ff00713          	li	a4,255
+ 368:	00e7ae23          	sw	a4,28(a5) # 1000001c <_gbl_ptr+0xffff81c>
+ 36c:	00000013          	nop
+ 370:	00c12403          	lw	s0,12(sp)
+ 374:	01010113          	add	sp,sp,16
+ 378:	00008067          	ret
+
+0000037c <sequential_read_nodelay>:
+ 37c:	ff010113          	add	sp,sp,-16
+ 380:	00812623          	sw	s0,12(sp)
+ 384:	01010413          	add	s0,sp,16
+ 388:	100007b7          	lui	a5,0x10000
+ 38c:	0007a703          	lw	a4,0(a5) # 10000000 <_gbl_ptr+0xffff800>
+ 390:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 394:	100007b7          	lui	a5,0x10000
+ 398:	0047a703          	lw	a4,4(a5) # 10000004 <_gbl_ptr+0xffff804>
+ 39c:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 3a0:	100007b7          	lui	a5,0x10000
+ 3a4:	0087a703          	lw	a4,8(a5) # 10000008 <_gbl_ptr+0xffff808>
+ 3a8:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 3ac:	100007b7          	lui	a5,0x10000
+ 3b0:	00c7a703          	lw	a4,12(a5) # 1000000c <_gbl_ptr+0xffff80c>
+ 3b4:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 3b8:	100007b7          	lui	a5,0x10000
+ 3bc:	0107a703          	lw	a4,16(a5) # 10000010 <_gbl_ptr+0xffff810>
+ 3c0:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 3c4:	100007b7          	lui	a5,0x10000
+ 3c8:	0147a703          	lw	a4,20(a5) # 10000014 <_gbl_ptr+0xffff814>
+ 3cc:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 3d0:	100007b7          	lui	a5,0x10000
+ 3d4:	0187a703          	lw	a4,24(a5) # 10000018 <_gbl_ptr+0xffff818>
+ 3d8:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 3dc:	100007b7          	lui	a5,0x10000
+ 3e0:	01c7a703          	lw	a4,28(a5) # 1000001c <_gbl_ptr+0xffff81c>
+ 3e4:	00e02023          	sw	a4,0(zero) # 0 <_start>
+ 3e8:	00000013          	nop
+ 3ec:	00c12403          	lw	s0,12(sp)
+ 3f0:	01010113          	add	sp,sp,16
+ 3f4:	00008067          	ret
+
+000003f8 <main>:
+ 3f8:	ff010113          	add	sp,sp,-16
+ 3fc:	00112623          	sw	ra,12(sp)
+ 400:	00812423          	sw	s0,8(sp)
+ 404:	01010413          	add	s0,sp,16
+ 408:	ef9ff0ef          	jal	300 <sequential_write_nodelay>
+ 40c:	3e800513          	li	a0,1000
+ 410:	d2dff0ef          	jal	13c <delay>
+ 414:	f69ff0ef          	jal	37c <sequential_read_nodelay>
+ 418:	00000793          	li	a5,0
+ 41c:	00078513          	mv	a0,a5
+ 420:	00c12083          	lw	ra,12(sp)
+ 424:	00812403          	lw	s0,8(sp)
+ 428:	01010113          	add	sp,sp,16
+ 42c:	00008067          	ret
 
 Disassembly of section .comment:
 
@@ -251,7 +341,7 @@ Disassembly of section .riscv.attributes:
   18:	7032                	.insn	2, 0x7032
   1a:	5f31                	.insn	2, 0x5f31
   1c:	697a                	.insn	2, 0x697a
-  1e:	32727363          	bgeu	tp,t2,344 <_stack_size+0xc4>
+  1e:	32727363          	bgeu	tp,t2,344 <sequential_write_nodelay+0x44>
   22:	3070                	.insn	2, 0x3070
   24:	0800                	.insn	2, 0x0800
   26:	0a01                	.insn	2, 0x0a01
