@@ -19,6 +19,8 @@ package peripheral_pkg;
   localparam TX_ADDR_HIGH     = 8'h06;
   localparam VGA_ADDR_HIGH    = 8'h07;
   localparam TIMER_ADDR_HIGH  = 8'h08;
+  localparam GPIO_ADDR_HIGH   = 8'h09;
+  localparam TEST_ADDR_HIGH   = 8'h10;
 
   task automatic ps2_send_scan_code(input logic [7:0] code, ref logic ps2_clk, ref logic ps2_dat);
     logic [11:0] data = {2'b11, !(^code), code, 1'b0};

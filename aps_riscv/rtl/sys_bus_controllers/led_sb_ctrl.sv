@@ -13,6 +13,9 @@ module led_sb_ctrl (
     logic led_mode;
     logic [23:0] counter;
     logic led_toggle;
+    logic reset;
+    assign reset = rst_i | req_i & write_enable_i & 
+                    (addr_i[7:0] == 8'h24) & write_data_i[0]; 
 
     always_ff @ (posedge clk_i) begin
         if (reset) begin
@@ -33,11 +36,7 @@ module led_sb_ctrl (
         else led_toggle <= counter == '1;
     end
 
-    assign led_o = led_mode ? (led_toggle ? led_val : 'b0) : led_val;
-
-    logic reset;
-    assign reset = rst_i | req_i & write_enable_i & 
-                    (addr_i[7:0] == 8'h24) & write_data_i[0];  
+    assign led_o = led_mode ? (led_toggle ? led_val : 'b0) : led_val; 
 
     always_ff @ (posedge clk_i) begin
         if (reset) begin

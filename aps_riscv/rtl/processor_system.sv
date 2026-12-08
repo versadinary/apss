@@ -53,7 +53,6 @@ module processor_system (
   logic [31:0] lsu_core_addr;
   logic [31:0] lsu_core_rd;
   
-  logic lsu_mem_ready;
   logic lsu_mem_req;
   logic lsu_mem_we;
   logic [3:0] lsu_mem_byte_en;
@@ -83,6 +82,17 @@ module processor_system (
   logic [31:0] sw_rd;
   logic [31:0] uart_tx_rd;
   logic [31:0] uart_rx_rd;
+  logic [31:0] test_module_rd;
+
+  logic       lsu_mem_ready;
+  logic       data_mem_ready;
+  logic       test_module_ready;
+  logic       uart_ready;
+  logic       timer_ready;
+
+   assign data_mem_ready = 1'b1;
+   assign uart_ready = 1'b1;
+   assign timer_ready = 1'b1;
 
   logic rst_bl;
   logic [31:0] bl_instr_wdata_o;
@@ -140,7 +150,7 @@ module processor_system (
       .irq_ret_o(irq_ret)
   );
 
-  lsu lsu_main (
+  lsu lsu_inst (
       .clk_i(sysclk),
       .rst_i(rst | rst_bl),
       .core_req_i(lsu_core_req),
@@ -156,7 +166,7 @@ module processor_system (
       .mem_addr_o(lsu_mem_addr),
       .mem_wd_o(lsu_mem_wd),
       .mem_rd_i(lsu_rd),
-      .mem_ready_i(  /* lsu_mem_ready */ 1'b1)
+      .mem_ready_i(lsu_mem_ready)
   );
 
 
@@ -170,7 +180,7 @@ module processor_system (
   );
 
 
-  bluster prg (
+  bluster programmer_inst (
       .clk_i(sysclk),
       .rst_i(rst),
       .rx_i(rx_bluster),
@@ -193,11 +203,11 @@ module processor_system (
       .addr_i({8'd0, periph_mem_addr[23:0]}),
       .write_data_i(periph_write_data),
       .read_data_o(dmem_rd),
-      .ready_o(lsu_mem_ready)
+      .ready_o(/* data_mem_ready */)
   );
 
 
-  hex_sb_ctrl hex (
+  hex_sb_ctrl hex_inst (
       .clk_i(sysclk),
       .rst_i(rst),
       .addr_i({8'd0, periph_mem_addr[23:0]}),
@@ -209,7 +219,7 @@ module processor_system (
       .hex_sel(hex_sel_o)
   );
 
-  ps2_sb_ctrl ps2 (
+  ps2_sb_ctrl ps2_kb_inst (
       .clk_i(sysclk),
       .rst_i(rst),
       .addr_i({8'd0, periph_mem_addr[23:0]}),
@@ -223,7 +233,7 @@ module processor_system (
       .kdata_i(kdata_i)
   );
 
-  timer_sb_ctrl timer (
+  timer_sb_ctrl timer_inst (
       .clk_i(sysclk),
       .rst_i(rst),
       .req_i(req & ohe[TIMER_ADDR_HIGH]),
@@ -231,7 +241,7 @@ module processor_system (
       .addr_i({8'd0, periph_mem_addr[23:0]}),
       .write_data_i(periph_write_data),
       .read_data_o(tim_rd),
-      .ready_o(),
+      .ready_o(/* timer_ready */),
       .interrupt_request_o(/*irq_req*/)
   );
 
@@ -258,7 +268,7 @@ module processor_system (
       .rx_i(uart_rx_i),
       .interrupt_request_o(irq_req),
       .interrupt_return_i(irq_ret),
-      .ready_o()
+      .ready_o(/* uart_ready */)
   );
 
   vga_sb_ctrl VGA (
@@ -278,7 +288,7 @@ module processor_system (
       .vga_vs_o      (vga_vs_o)
    );
 
-   led_sb_ctrl leds (
+   led_sb_ctrl leds_inst (
     .clk_i(sysclk),
     .rst_i(rst),
     .req_i(req & ohe[LED_ADDR_HIGH]),
@@ -289,7 +299,7 @@ module processor_system (
     .led_o(led_o)
    );
 
-   sw_sb_ctrl switches (
+   sw_sb_ctrl switches_inst (
     .clk_i(sysclk),
     .rst_i(rst),
     .req_i(req & ohe[SW_ADDR_HIGH]),
@@ -302,6 +312,17 @@ module processor_system (
     .sw_i(sw_i)
    );
 
+   test_sb_ctrl slow_device
+     (
+      .clk_i(sysclk),
+      .rst_i(rst),
+      .addr_i({8'd0, periph_mem_addr[23:0]}),
+      .req_i(req & ohe[TEST_ADDR_HIGH]),
+      .write_data_i(periph_write_data),
+      .write_enable_i(periph_write_enable),
+      .read_data_o(test_module_rd),
+      .ready_o(test_module_ready)
+      );
 
 
   always_comb begin
@@ -315,9 +336,19 @@ module processor_system (
       VGA_ADDR_HIGH: lsu_rd = vga_rd;
       LED_ADDR_HIGH: lsu_rd = led_rd;
       SW_ADDR_HIGH: lsu_rd = sw_rd;
+      TEST_ADDR_HIGH: lsu_rd = test_module_rd;
       default: lsu_rd = 'd0;
     endcase
   end
 
+  always_comb begin
+    case (periph_mem_addr[31:24])
+      DMEM_ADDR_HIGH: lsu_mem_ready = data_mem_ready;
+      TIMER_ADDR_HIGH: lsu_mem_ready = timer_ready;
+      RX_ADDR_HIGH: lsu_mem_ready = uart_ready;
+      TEST_ADDR_HIGH: lsu_mem_ready = test_module_ready;
+      default: lsu_mem_ready = 1'd1;
+    endcase
+  end
 
 endmodule

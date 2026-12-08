@@ -97,27 +97,6 @@ module hex_timer_bluster_tb();
     $fclose(fd);
     program_region(mem_data, start_addr);*/
     finish_programming();
-    repeat(150) @(posedge clk_i);
-    // finish_programming();
-    repeat(150) @(posedge clk_i);
-    
-    coremark_cntr = 0;
-    coremark_msg = {32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32};
-    forever begin
-      @(posedge clk_i);
-      if(rx_valid) begin
-        // $display("%s\n", rx_data);
-        if((rx_data == 10) | (rx_data == 13)) begin
-          $display("%s", coremark_msg);
-          coremark_cntr = 0;
-          coremark_msg = {32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32};
-        end
-        else begin
-          coremark_msg[coremark_cntr] = rx_data;
-          coremark_cntr++;
-        end
-      end
-    end
   end
 
   // initial #1000ms $finish();
