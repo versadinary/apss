@@ -52,7 +52,7 @@ module processor_system (
   logic [31:0] lsu_core_wd;
   logic [31:0] lsu_core_addr;
   logic [31:0] lsu_core_rd;
-  
+
   logic lsu_mem_req;
   logic lsu_mem_we;
   logic [3:0] lsu_mem_byte_en;
@@ -89,10 +89,13 @@ module processor_system (
   logic       test_module_ready;
   logic       uart_ready;
   logic       timer_ready;
+  logic       gpio_ready;
 
    assign data_mem_ready = 1'b1;
    assign uart_ready = 1'b1;
    assign timer_ready = 1'b1;
+   assign test_module_ready = 1'b1;
+
 
   logic rst_bl;
   logic [31:0] bl_instr_wdata_o;
@@ -312,7 +315,7 @@ module processor_system (
     .sw_i(sw_i)
    );
 
-   test_sb_ctrl slow_device
+   /*test_sb_ctrl slow_device
      (
       .clk_i(sysclk),
       .rst_i(rst),
@@ -322,7 +325,30 @@ module processor_system (
       .write_enable_i(periph_write_enable),
       .read_data_o(test_module_rd),
       .ready_o(test_module_ready)
-      );
+      );*/
+
+ gpio_sb_ctrl #(
+                .PAD_NUM(32),
+                .NBIT_PADCFG(4)
+                ) gpio_inst
+   (
+    .clk_i(sysclk),
+    .rst_i(rst),
+    .req_i(req & OHE[GPIO_ADDR_HIGH]),
+    .write_enable_i(periph_write_enable),
+    .addr_i({8'd0, periph_mem_addr[23:0]}),
+    .write_data_i(periph_write_data),
+    .read_data_o(gpio_rd),
+    .interrupt_request_o(gpio_interrupt_request),
+    .interrupt_return_i(),
+    .ready_o(gpio_ready),
+    .gpio_in(),
+    .gpio_in_sync(),
+    .gpio_out(),
+    .gpio_dir(),
+    .gpio_padcfg(),
+    .interrupt(),
+    );
 
 
   always_comb begin

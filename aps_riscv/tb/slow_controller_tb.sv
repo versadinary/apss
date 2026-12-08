@@ -36,11 +36,11 @@ module slow_controller_tb();
       @ (negedge clk_i);
       rst_i = 0;
       repeat (5) @ (posedge clk_i);
-      
+
       write_to_register(REG5, 32'hffff);
       write_to_register(REG1, 32'h1234);
       write_to_register(REG3, 32'h4321);
-      
+
       read_from_register(REG5);
       read_from_register(REG1);
       read_from_register(REG3);

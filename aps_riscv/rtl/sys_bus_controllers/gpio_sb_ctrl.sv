@@ -12,34 +12,39 @@ module gpio_sb_ctrl #(
     input logic [31:0]                          read_data_o,
     input logic                                 interrupt_request_o,
     input logic                                 interrupt_return_i,
+    output logic                                ready_o,
     input logic [PAD_NUM-1:0]                   gpio_in,
     output logic [PAD_NUM-1:0]                  gpio_in_sync,
     output logic [PAD_NUM-1:0]                  gpio_out,
     output logic [PAD_NUM-1:0]                  gpio_dir,
-    output logic [PAD_NUM-1:0][NBIT_PADCFG-1:0] gpio_padcfg,
-    output logic                                interrupt
+    output logic [PAD_NUM-1:0][NBIT_PADCFG-1:0] gpio_padcfg
     );
 
    logic                                        dft_cg_enable_i;
-   assign dft_cg_enable_i = 1'b0;
    logic                                        HCLK;
-   assign HCLK = clk_i;
    logic                                        HRESETn;
-   assign HRESETn = ~rst_i;
    logic [31:0]                                 PADDR;
-   assign PADDR = addr_i;
    logic [31:0]                                 PWDATA;
-   assign PWDATA = write_data_i;
    logic                                        PWRITE;
-   assign PWRITE = write_enable_i;
    logic                                        PSEL;
    logic                                        PENABLE;
    logic [31:0]                                 PRDATA;
-   assign read_data_o = PRDATA;
    logic                                        PREADY;
    logic                                        PSLVERR;
 
    logic                                        transaction;
+   logic                                        handshake;
+   logic                                        interrupt;
+
+
+   assign dft_cg_enable_i = 1'b0;
+   assign HCLK = clk_i;
+   assign HRESETn = ~rst_i;
+   assign PADDR = addr_i;
+   assign PWDATA = write_data_i;
+   assign PWRITE = write_enable_i;
+   assign read_data_o = PRDATA;
+   assign interrupt_request_o = interrupt;
 
    always_ff @ (posedge clk_i) begin
       if (rst_i) begin
@@ -47,11 +52,22 @@ module gpio_sb_ctrl #(
       end
       else begin
          if (req_i) transaction <= 1'b1;
+         if (handshake) transaction <= 1'b0;
       end
    end
 
    assign PSEL = transaction;
 
+   always_ff @ (posedge clk_i) begin
+      if (rst_i) PENABLE <= 1'b0;
+      else begin
+         if (transaction) PENABLE <= 1'b1;
+         if (handshake) PENABLE <= 1'b0;
+      end
+   end
+
+   assign handshake = PREADY & PENABLE;
+   assign ready_o = handshake;
 
    apb_gpio #(.APB_ADDR_WIDTH(32), .PAD_NUM(PAD_NUM), .NBIT_PADCFG(NBIT_PADCFG)) GPIO
      (
@@ -73,8 +89,5 @@ module gpio_sb_ctrl #(
       .gpio_padcfg,
       .interrupt
       );
-
-
-
 
 endmodule
