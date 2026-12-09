@@ -8,8 +8,8 @@ Disassembly of section .text:
    0:	00001197          	auipc	gp,0x1
    4:	80018193          	add	gp,gp,-2048 # 800 <_gbl_ptr>
    8:	58000113          	li	sp,1408
-   c:	02000293          	li	t0,32
-  10:	02000313          	li	t1,32
+   c:	02400293          	li	t0,36
+  10:	02400313          	li	t1,36
 
 00000014 <_bss_init_loop>:
   14:	00534863          	blt	t1,t0,24 <_irq_config>
@@ -120,22 +120,37 @@ Disassembly of section .text:
  180:	00112e23          	sw	ra,28(sp)
  184:	00812c23          	sw	s0,24(sp)
  188:	02010413          	add	s0,sp,32
- 18c:	00402783          	lw	a5,4(zero) # 4 <led_ptr>
- 190:	00f00713          	li	a4,15
- 194:	00e7a023          	sw	a4,0(a5)
- 198:	00402783          	lw	a5,4(zero) # 4 <led_ptr>
- 19c:	0007a783          	lw	a5,0(a5)
- 1a0:	fef42623          	sw	a5,-20(s0)
- 1a4:	1f400513          	li	a0,500
- 1a8:	f95ff0ef          	jal	13c <delay>
- 1ac:	00402783          	lw	a5,4(zero) # 4 <led_ptr>
- 1b0:	0007a023          	sw	zero,0(a5)
- 1b4:	00402783          	lw	a5,4(zero) # 4 <led_ptr>
- 1b8:	0007a783          	lw	a5,0(a5)
- 1bc:	fef42623          	sw	a5,-20(s0)
- 1c0:	1f400513          	li	a0,500
- 1c4:	f79ff0ef          	jal	13c <delay>
- 1c8:	fc5ff06f          	j	18c <main+0x10>
+ 18c:	fe042623          	sw	zero,-20(s0)
+ 190:	0380006f          	j	1c8 <main+0x4c>
+ 194:	00100793          	li	a5,1
+ 198:	fef42223          	sw	a5,-28(s0)
+ 19c:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 1a0:	0047a683          	lw	a3,4(a5)
+ 1a4:	fec42783          	lw	a5,-20(s0)
+ 1a8:	fe442703          	lw	a4,-28(s0)
+ 1ac:	00f71733          	sll	a4,a4,a5
+ 1b0:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 1b4:	00e6e733          	or	a4,a3,a4
+ 1b8:	00e7a223          	sw	a4,4(a5)
+ 1bc:	fec42783          	lw	a5,-20(s0)
+ 1c0:	00178793          	add	a5,a5,1
+ 1c4:	fef42623          	sw	a5,-20(s0)
+ 1c8:	fec42703          	lw	a4,-20(s0)
+ 1cc:	01f00793          	li	a5,31
+ 1d0:	fce7d2e3          	bge	a5,a4,194 <main+0x18>
+ 1d4:	f69ff0ef          	jal	13c <delay>
+ 1d8:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 1dc:	0047a783          	lw	a5,4(a5)
+ 1e0:	fef42423          	sw	a5,-24(s0)
+ 1e4:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 1e8:	0007a783          	lw	a5,0(a5)
+ 1ec:	fef42423          	sw	a5,-24(s0)
+ 1f0:	f4dff0ef          	jal	13c <delay>
+ 1f4:	00000013          	nop
+ 1f8:	01c12083          	lw	ra,28(sp)
+ 1fc:	01812403          	lw	s0,24(sp)
+ 200:	02010113          	add	sp,sp,32
+ 204:	00008067          	ret
 
 Disassembly of section .data:
 
@@ -167,9 +182,13 @@ Disassembly of section .data:
   18:	0000                	.insn	2, 0x
   1a:	0800                	.insn	2, 0x0800
 
-0000001c <collider_ptr>:
+0000001c <gpio_ptr>:
   1c:	0000                	.insn	2, 0x
-  1e:	ff00                	.insn	2, 0xff00
+  1e:	0900                	.insn	2, 0x0900
+
+00000020 <collider_ptr>:
+  20:	0000                	.insn	2, 0x
+  22:	ff00                	.insn	2, 0xff00
 
 Disassembly of section .comment:
 
