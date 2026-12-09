@@ -142,15 +142,11 @@ Disassembly of section .text:
  1d8:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
  1dc:	0047a783          	lw	a5,4(a5)
  1e0:	fef42423          	sw	a5,-24(s0)
- 1e4:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
- 1e8:	0007a783          	lw	a5,0(a5)
- 1ec:	fef42423          	sw	a5,-24(s0)
- 1f0:	f4dff0ef          	jal	13c <delay>
- 1f4:	00000013          	nop
- 1f8:	01c12083          	lw	ra,28(sp)
- 1fc:	01812403          	lw	s0,24(sp)
- 200:	02010113          	add	sp,sp,32
- 204:	00008067          	ret
+ 1e4:	00000013          	nop
+ 1e8:	01c12083          	lw	ra,28(sp)
+ 1ec:	01812403          	lw	s0,24(sp)
+ 1f0:	02010113          	add	sp,sp,32
+ 1f4:	00008067          	ret
 
 Disassembly of section .data:
 

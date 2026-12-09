@@ -28,6 +28,15 @@ module processor_system (
 
 );
 
+  localparam PAD_NUM = 32;
+  localparam NBIT_PADCFG = 4;
+
+  logic [PAD_NUM-1:0] gpio_in;
+  logic [PAD_NUM-1:0] gpio_in_sync;
+  logic [PAD_NUM-1:0] gpio_out;
+  logic [PAD_NUM-1:0] gpio_dir;
+  logic [PAD_NUM-1:0][NBIT_PADCFG-1:0] gpio_padcfg;
+
   assign tdo_o = 1'b0;
 
   import decoder_pkg::*;
@@ -348,11 +357,11 @@ module processor_system (
     .interrupt_request_o(irq_req_gpio),
     .interrupt_return_i(),
     .ready_o(gpio_ready),
-    .gpio_in(),
-    .gpio_in_sync(),
-    .gpio_out(),
-    .gpio_dir(),
-    .gpio_padcfg()
+    .gpio_in(gpio_in),
+    .gpio_in_sync(gpio_in_sync),
+    .gpio_out(gpio_out),
+    .gpio_dir(gpio_dir),
+    .gpio_padcfg(gpio_padcfg)
     );
 
 
