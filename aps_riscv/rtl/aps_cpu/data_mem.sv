@@ -12,7 +12,7 @@ import memory_pkg::DATA_MEM_SIZE_WORDS;
   output logic        ready_o
 );
 
-localparam string FILENAME = "init_data.mem";
+localparam string FILENAME = "main_data.mem";
 logic [31:0] ram [0:DATA_MEM_SIZE_WORDS-1];
 
    

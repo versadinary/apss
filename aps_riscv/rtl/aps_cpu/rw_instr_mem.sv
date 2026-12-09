@@ -10,7 +10,7 @@ import memory_pkg::INSTR_MEM_SIZE_WORDS;
   input  logic [31:0] write_data_i,
   input  logic        write_enable_i
 );
-  localparam string FILENAME = "init_instr.mem";
+  localparam string FILENAME = "main_instr.mem";
   logic [31:0] ROM [INSTR_MEM_SIZE_WORDS];
 
    

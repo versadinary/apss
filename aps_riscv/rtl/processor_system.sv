@@ -64,6 +64,8 @@ module processor_system (
   logic [31:0] rom_ins;
 
   logic irq_req_sw;
+  logic irq_req_gpio;
+  logic irq_req_uart;
 
   logic irq_req;
   logic irq_ret;
@@ -83,17 +85,20 @@ module processor_system (
   logic [31:0] uart_tx_rd;
   logic [31:0] uart_rx_rd;
   logic [31:0] test_module_rd;
+  logic [31:0] gpio_rd;
+
 
   logic       lsu_mem_ready;
+  
   logic       data_mem_ready;
   logic       test_module_ready;
-  logic       uart_ready;
+  logic       uart_rx_ready;
+  logic       uart_tx_ready;
   logic       timer_ready;
   logic       gpio_ready;
 
-   assign data_mem_ready = 1'b1;
-   assign uart_ready = 1'b1;
-   assign timer_ready = 1'b1;
+   // assign data_mem_ready = 1'b1;
+   // assign timer_ready = 1'b1;
    assign test_module_ready = 1'b1;
 
 
@@ -206,7 +211,7 @@ module processor_system (
       .addr_i({8'd0, periph_mem_addr[23:0]}),
       .write_data_i(periph_write_data),
       .read_data_o(dmem_rd),
-      .ready_o(/* data_mem_ready */)
+      .ready_o(data_mem_ready)
   );
 
 
@@ -244,7 +249,7 @@ module processor_system (
       .addr_i({8'd0, periph_mem_addr[23:0]}),
       .write_data_i(periph_write_data),
       .read_data_o(tim_rd),
-      .ready_o(/* timer_ready */),
+      .ready_o(timer_ready),
       .interrupt_request_o(/*irq_req*/)
   );
 
@@ -256,6 +261,7 @@ module processor_system (
       .write_data_i(periph_write_data),
       .write_enable_i(periph_write_enable),
       .read_data_o(uart_tx_rd),
+      .ready_o(uart_tx_ready),
       .tx_o(uart_tx_o)
   );
 
@@ -271,7 +277,7 @@ module processor_system (
       .rx_i(uart_rx_i),
       .interrupt_request_o(irq_req),
       .interrupt_return_i(irq_ret),
-      .ready_o(/* uart_ready */)
+      .ready_o(uart_rx_ready)
   );
 
   vga_sb_ctrl VGA (
@@ -334,20 +340,19 @@ module processor_system (
    (
     .clk_i(sysclk),
     .rst_i(rst),
-    .req_i(req & OHE[GPIO_ADDR_HIGH]),
+    .req_i(req & ohe[GPIO_ADDR_HIGH]),
     .write_enable_i(periph_write_enable),
     .addr_i({8'd0, periph_mem_addr[23:0]}),
     .write_data_i(periph_write_data),
     .read_data_o(gpio_rd),
-    .interrupt_request_o(gpio_interrupt_request),
+    .interrupt_request_o(irq_req_gpio),
     .interrupt_return_i(),
     .ready_o(gpio_ready),
     .gpio_in(),
     .gpio_in_sync(),
     .gpio_out(),
     .gpio_dir(),
-    .gpio_padcfg(),
-    .interrupt(),
+    .gpio_padcfg()
     );
 
 
@@ -363,18 +368,24 @@ module processor_system (
       LED_ADDR_HIGH: lsu_rd = led_rd;
       SW_ADDR_HIGH: lsu_rd = sw_rd;
       TEST_ADDR_HIGH: lsu_rd = test_module_rd;
+      GPIO_ADDR_HIGH: lsu_rd = gpio_rd;
       default: lsu_rd = 'd0;
     endcase
   end
 
   always_comb begin
-    case (periph_mem_addr[31:24])
-      DMEM_ADDR_HIGH: lsu_mem_ready = data_mem_ready;
-      TIMER_ADDR_HIGH: lsu_mem_ready = timer_ready;
-      RX_ADDR_HIGH: lsu_mem_ready = uart_ready;
-      TEST_ADDR_HIGH: lsu_mem_ready = test_module_ready;
-      default: lsu_mem_ready = 1'd1;
-    endcase
+     if (req) begin
+        case (periph_mem_addr[31:24])
+          DMEM_ADDR_HIGH: lsu_mem_ready = data_mem_ready;
+          TIMER_ADDR_HIGH: lsu_mem_ready = timer_ready;
+          TEST_ADDR_HIGH: lsu_mem_ready = test_module_ready;
+          GPIO_ADDR_HIGH: lsu_mem_ready = gpio_ready;
+          TX_ADDR_HIGH: lsu_mem_ready = uart_tx_ready;
+          RX_ADDR_HIGH: lsu_mem_ready = uart_rx_ready;
+          default: lsu_mem_ready = 1'd1;
+        endcase
+     end
+     else lsu_mem_ready = 1'd1;
   end
 
 endmodule
