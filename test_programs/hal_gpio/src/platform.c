@@ -21,4 +21,4 @@ struct GPIO_HANDLE *const gpio_ptr = CAST(struct GPIO_HANDLE *const, 0x09000000)
 
 struct SUPER_COLLIDER_HANDLE *const collider_ptr = CAST(struct SUPER_COLLIDER_HANDLE *const, 0xFF000000);
 
-struct SUPER_COLLIDER_HANDLE        collider_obj = {0, 0, 0, 0, CAST(uint8_t *const, 0xFF000100)};
+struct SUPER_COLLIDER_HANDLE collider_obj = {0, 0, 0, 0, CAST(uint8_t *const, 0xFF000100)};

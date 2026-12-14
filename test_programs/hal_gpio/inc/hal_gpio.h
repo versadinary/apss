@@ -11,7 +11,7 @@
 
 #include <stdint.h>
 #include "hal_sys.h"
-#include "platform.h
+#include "platform.h"
 
 typedef struct
 {
@@ -34,7 +34,7 @@ typedef enum { CLEAR=0, SET=1 } PIN_STATE;
 
 void HAL_GPIO_init_pin(GPIO_pin_cfg *pin_cfg);
 
-void HAL_GPIO_reset_pin(uint32 pin);
+void HAL_GPIO_reset_pin(uint32_t pin);
 
 void HAL_GPIO_reset_controller();
 
@@ -43,3 +43,7 @@ void HAL_GPIO_data_out_set(uint32_t value);
 void HAL_GPIO_set_pin(uint32_t pin);
 
 void HAL_GPIO_clear_pin(uint32_t pin);
+
+PIN_STATE HAL_GPIO_read_pin(uint32_t pin);
+
+
