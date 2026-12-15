@@ -7,7 +7,7 @@
 // output set and reset (1 - set or reset, 0 - doesnt change anything) (doesnt overwrite data)
 // enable/disable interrupts for each individual port 
 // interrupt type for each port: falling, rising, rising & falling or RFU
-// interruption line is 1 until register is read
+// interruption 
 #pragma once 
 #include <stdint.h>
 #include "hal_sys.h"

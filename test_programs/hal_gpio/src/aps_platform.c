@@ -1,4 +1,4 @@
-#include "platform.h"
+#include "aps_platform.h"
 
 
 struct SW_HANDLE *const sw_ptr = CAST(struct SW_HANDLE *const, 0x01000000);

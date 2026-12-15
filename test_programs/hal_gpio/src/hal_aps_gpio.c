@@ -1,5 +1,5 @@
-#include "hal_gpio.h"
-#include "platform.h"
+#include "hal_aps_gpio.h"
+#include "aps_platform.h"
 
 extern struct GPIO_HANDLE *const gpio_ptr;
 

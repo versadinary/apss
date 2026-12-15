@@ -77,6 +77,7 @@ module processor_system (
   logic irq_req_uart;
 
   logic irq_req;
+  assign irq_req = irq_req_gpio;
   logic irq_ret;
 
   logic irq_ret_sw;

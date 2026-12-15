@@ -30,7 +30,17 @@ initial begin
 
    // main testbench logic
    finish_programming();
+   repeat (10000) @ (posedge clk_i);
+   for (int i = 0; i < 6; i++) begin
+       repeat (5) @ (posedge clk_i);
+       DUT.gpio_in[i] = 1;
+   end
     
+end
+
+initial begin
+    DUT.gpio_in = 0;
+
 end
 
 processor_system DUT(
