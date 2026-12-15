@@ -27,7 +27,7 @@ void change_bit32(volatile uint32_t *vector, uint32_t position, uint8_t set_stat
     }
 }
 
-void HAL_GPIO_init_pin(GPIO_pin_cfg *pin_cfg)
+void hal_gpio_init_pin(GPIO_pin_cfg *pin_cfg)
 {
     // configuring the pin direction field
     if (pin_cfg->direction == OUTPUT)
@@ -109,14 +109,63 @@ void HAL_GPIO_init_pin(GPIO_pin_cfg *pin_cfg)
     }
 }
 
-void HAL_GPIO_reset_pin(uint32_t pin);
+void hal_gpio_reset_pin(uint32_t pin)
+{
+    GPIO_pin_cfg reset_config = {0};
+    reset_config.pin = pin;
+    hal_gpio_init_pin(&reset_config);
+}
 
-void HAL_GPIO_reset_controller();
+void hal_gpio_reset_controller()
+{
+    gpio_ptr->PADDIR_00_31 = 0;
+    gpio_ptr->GPIOEN_00_31 = 0;
+    gpio_ptr->PADOUT_00_31 = 0;
+    gpio_ptr->PADOUTSET_00_31 = 0;
+    gpio_ptr->PADOUTCLR_00_31 = 0;
+    gpio_ptr->INTEN_00_31 = 0;
+    gpio_ptr->INTTYPE_00_15 = 0;
+    gpio_ptr->INTTYPE_16_31 = 0;
+    gpio_ptr->PADCFG_00_07 = 0;
+    gpio_ptr->PADCFG_08_15 = 0;
+    gpio_ptr->PADCFG_16_23 = 0;
+    gpio_ptr->PADCFG_24_31 = 0;
+    
+    gpio_ptr->PADDIR_32_63 = 0;
+    gpio_ptr->GPIOEN_32_63 = 0;
+    gpio_ptr->PADOUT_32_63 = 0;
+    gpio_ptr->PADOUTSET_32_63 = 0;
+    gpio_ptr->PADOUTCLR_32_63 = 0;
+    gpio_ptr->INTEN_32_63 = 0;
+    gpio_ptr->INTTYPE_32_47 = 0;
+    gpio_ptr->INTTYPE_48_63 = 0;
+    gpio_ptr->PADCFG_32_39 = 0;
+    gpio_ptr->PADCFG_40_47 = 0;
+    gpio_ptr->PADCFG_48_55 = 0;
+    gpio_ptr->PADCFG_56_63 = 0;
+}
 
-void HAL_GPIO_data_out_set(uint32_t value);
+void hal_gpio_data_out_set(uint32_t value)
+{
 
-void HAL_GPIO_set_pin(uint32_t pin);
+}
 
-void HAL_GPIO_clear_pin(uint32_t pin);
+void hal_gpio_set_pin(uint32_t pin)
+{
 
-PIN_STATE HAL_GPIO_read_pin(uint32_t pin);
+}
+
+void hal_gpio_clear_pin(uint32_t pin)
+{
+
+}
+
+uint32_t hal_gpio_read_pins()
+{
+
+}
+
+PIN_STATE hal_gpio_read_pin(uint32_t pin)
+{
+
+}

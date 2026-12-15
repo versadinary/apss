@@ -19,12 +19,12 @@ void gpio_init_pin5()
     gpio_cfg5.interruption_enabled = 1;
     gpio_cfg5.interruption_type = RISING;
 
-    HAL_GPIO_init_pin(&gpio_cfg5);
+    hal_gpio_init_pin(&gpio_cfg5);
 }
 
 void delay()
 {
-     for (volatile int i = 0; i < 500; i++);
+    for (volatile int i = 0; i < 500; i++);
 }
 
 void main(void)

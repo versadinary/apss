@@ -35,18 +35,18 @@ uint32_t get_bit_status(volatile const uint32_t *vector, uint32_t position);
 
 void change_bit32(volatile uint32_t *vector, uint32_t position, uint8_t set_status);
 
-void HAL_GPIO_init_pin(GPIO_pin_cfg *pin_cfg);
+void hal_gpio_init_pin(GPIO_pin_cfg *pin_cfg);
 
-void HAL_GPIO_reset_pin(uint32_t pin);
+void hal_gpio_reset_pin(uint32_t pin);
 
-void HAL_GPIO_reset_controller();
+void hal_gpio_reset_controller();
 
-void HAL_GPIO_data_out_set(uint32_t value);
+void hal_gpio_data_out_set(uint32_t value);
 
-void HAL_GPIO_set_pin(uint32_t pin);
+void hal_gpio_set_pin(uint32_t pin);
 
-void HAL_GPIO_clear_pin(uint32_t pin);
+void hal_gpio_clear_pin(uint32_t pin);
 
-PIN_STATE HAL_GPIO_read_pin(uint32_t pin);
+uint32_t hal_gpio_read_pins();
 
-
+PIN_STATE hal_gpio_read_pin(uint32_t pin);
