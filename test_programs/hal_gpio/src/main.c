@@ -34,6 +34,5 @@ void main(void)
     while (1)
     {
         led_ptr->value = gpio_interruption_status;
-
     }
 }

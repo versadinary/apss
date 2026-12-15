@@ -145,27 +145,73 @@ void hal_gpio_reset_controller()
     gpio_ptr->PADCFG_56_63 = 0;
 }
 
-void hal_gpio_data_out_set(uint32_t value)
+void hal_gpio_output_set(uint32_t value)
 {
+    gpio_ptr->PADOUT_00_31 = value;
+}
+
+uint32_t hal_gpio_read_output()
+{
+    uint32_t pins_value;
+    pins_value = gpio_ptr->PADOUT_00_31;
+    return pins_value;
+}
+
+uint32_t hal_gpio_read_output_pin(uint32_t pin)
+{
+    uint32_t value;
+    value = get_bit_status(&(gpio_ptr->PADOUT_00_31), pin);
+    return value >> pin;
 
 }
 
 void hal_gpio_set_pin(uint32_t pin)
 {
-
+    gpio_ptr->PADOUTSET_00_31 = (1U << pin);
 }
 
 void hal_gpio_clear_pin(uint32_t pin)
 {
+    gpio_ptr->PADOUTCLR_00_31 = (1U << pin);
 
 }
 
 uint32_t hal_gpio_read_pins()
 {
-
+    uint32_t values; 
+    values = gpio_ptr->PADIN_00_31;
+    return values;
 }
 
 PIN_STATE hal_gpio_read_pin(uint32_t pin)
 {
-
+    uint32_t value;
+    value = get_bit_status(&(gpio_ptr->PADIN_00_31), pin);
+    value = value >> pin;
+    return value ? SET : CLEAR;
 }
+
+void hal_gpio_write_pin(uint32_t pin, PIN_STATE state)
+{
+    if (state == CLEAR)
+    {
+        hal_gpio_clear_pin(pin);
+    }
+    else if (state == SET)
+    {
+        hal_gpio_set_pin(pin);
+    }
+}
+
+void hal_gpio_toggle_pin(uint32_t pin)
+{
+    if (hal_gpio_read_pin(pin) == SET)
+    {
+        hal_gpio_write_pin(pin, CLEAR);
+    }
+    else 
+    {
+        hal_gpio_write_pin(pin, SET);
+    }
+}
+
