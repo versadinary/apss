@@ -157,11 +157,11 @@ uint32_t hal_gpio_read_output()
     return pins_value;
 }
 
-uint32_t hal_gpio_read_output_pin(uint32_t pin)
+PIN_STATE hal_gpio_read_output_pin(uint32_t pin)
 {
     uint32_t value;
     value = get_bit_status(&(gpio_ptr->PADOUT_00_31), pin);
-    return value >> pin;
+    return value ? SET : CLEAR;
 
 }
 
@@ -187,7 +187,6 @@ PIN_STATE hal_gpio_read_pin(uint32_t pin)
 {
     uint32_t value;
     value = get_bit_status(&(gpio_ptr->PADIN_00_31), pin);
-    value = value >> pin;
     return value ? SET : CLEAR;
 }
 
@@ -205,7 +204,7 @@ void hal_gpio_write_pin(uint32_t pin, PIN_STATE state)
 
 void hal_gpio_toggle_pin(uint32_t pin)
 {
-    if (hal_gpio_read_pin(pin) == SET)
+    if (hal_gpio_read_output_pin(pin) == SET)
     {
         hal_gpio_write_pin(pin, CLEAR);
     }
