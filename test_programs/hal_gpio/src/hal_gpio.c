@@ -1,66 +1,112 @@
 #include "hal_gpio.h"
+#include "platform.h"
 
 extern struct GPIO_HANDLE *const gpio_ptr;
 
-typedef struct
+uint32_t get_bit_status(volatile const uint32_t *vector, uint32_t position)
 {
-  uint32_t pin;
-  uint32_t direction;
-  uint32_t enabled;
-  uint32_t pull;
-  uint32_t drive;
-  uint32_t interruption_enabled;
-  uint32_t interruption_type;
-} GPIO_pin_cfg;
+    uint32_t status;
+    status = (*vector) & (1U << position);
+    return status;
+}
 
-typedef enum { INPUT = 0, OUTPUT = 1 } GPIO_DIRECTIONS;
-
-typedef enum { CLK_ENABLED=0, CLK_DISABLED=1 } GPIO_CLK_STATUS;
-
-typedef enum { FALLING=0, RISING=1, BOTH=2, RFU=3 } GPIO_INTERRUPTION_TYPE; 
-
-typedef enum { CLEAR=0, SET=1 } PIN_STATE;
-
-uint32_t get_bit_status(uint32_t bit)
+void change_bit32(volatile uint32_t *vector, uint32_t position, uint8_t set_status)
 {
-
+    if (set_status != 0)
+    {
+        *vector = (*vector) | (1U << position);
+    }
+    else
+    {
+        uint32_t bit_status;
+        bit_status = get_bit_status(vector, position);
+        if (bit_status)
+        {
+            *vector = (*vector) ^ (1U << position);
+        }
+    }
 }
 
 void HAL_GPIO_init_pin(GPIO_pin_cfg *pin_cfg)
 {
-  uint32_t pin = pin_cfg->pin;
-  // configuring the direction
-  if (pin_cfg->direction == OUTPUT)
-  {
-    gpio_ptr->PADDIR_00_31 |= (1U << pin);
-  }
-  else
-  {
-    uint32_t pin_dir;
-    pin_dir = gpio_ptr->PADDIR_00_31 & (1U << pin)
-  }
-
-  // configuring the clk enable
-  if (enabled)
-  {
-    gpio_ptr->GPIOEN_00_31 |= (1U << pin);
-  }
-  else 
-  {
-    uint32_t pin_clk;
-    pin_clk = gpio_ptr->GPIOEN_00_31 & (1U << pin);
-    if (pin_clk)
+    // configuring the pin direction field
+    if (pin_cfg->direction == OUTPUT)
     {
-      gpio_ptr->GPIOEN_00_31 ^= (1U << pin);
+        change_bit32(&(gpio_ptr->PADDIR_00_31), pin_cfg->pin, 1U);
     }
-  }
+    else if (pin_cfg->direction == INPUT)
+    {
+        change_bit32(&(gpio_ptr->PADDIR_00_31), pin_cfg->pin, 0U);
+    }
 
-  // interruptions config
-  if ()
-  gpio_ptr->INTEN_00_31 = 
-  
+    // configuring the clk enable field
+    if (pin_cfg->enabled == CLK_ENABLED)
+    {
+        change_bit32(&(gpio_ptr->GPIOEN_00_31), pin_cfg->pin, 1U);
+    }
+    else if (pin_cfg->enabled == CLK_DISABLED)
+    {
+        change_bit32(&(gpio_ptr->GPIOEN_00_31), pin_cfg->pin, 0U);
+    }
 
-  
+    // interruptions enable field config
+    if (pin_cfg->interruption_enabled == 1)
+    {
+        change_bit32(&(gpio_ptr->INTEN_00_31), pin_cfg->pin, 1U);
+    }
+    else if (pin_cfg->interruption_enabled == 0)
+    {
+        change_bit32(&(gpio_ptr->INTEN_00_31), pin_cfg->pin, 0U);
+    }
+
+    // if interruptions are enabled, set its type
+    if (pin_cfg->interruption_enabled)
+    {
+        if (pin_cfg->pin < 16)
+        {
+            switch (pin_cfg->interruption_type)
+            {
+            case FALLING:
+                change_bit32(&(gpio_ptr->INTTYPE_00_15), 2 * (pin_cfg->pin) + 1, 0);
+                change_bit32(&(gpio_ptr->INTTYPE_00_15), 2 * (pin_cfg->pin), 0);
+                break;
+            case RISING:
+                change_bit32(&(gpio_ptr->INTTYPE_00_15), 2 * (pin_cfg->pin) + 1, 0);
+                change_bit32(&(gpio_ptr->INTTYPE_00_15), 2 * (pin_cfg->pin), 1);
+                break;
+            case BOTH:
+                change_bit32(&(gpio_ptr->INTTYPE_00_15), 2 * (pin_cfg->pin) + 1, 1);
+                change_bit32(&(gpio_ptr->INTTYPE_00_15), 2 * (pin_cfg->pin), 0);
+                break;
+            case RFU:
+                change_bit32(&(gpio_ptr->INTTYPE_00_15), 2 * (pin_cfg->pin) + 1, 1);
+                change_bit32(&(gpio_ptr->INTTYPE_00_15), 2 * (pin_cfg->pin), 1);
+                break;
+            }
+        }
+        else if (pin_cfg->pin >= 16 && pin_cfg->pin <= 31)
+        {
+            switch (pin_cfg->interruption_type)
+            {
+            case FALLING:
+                change_bit32(&(gpio_ptr->INTTYPE_16_31), 2 * (pin_cfg->pin) + 1, 0);
+                change_bit32(&(gpio_ptr->INTTYPE_16_31), 2 * (pin_cfg->pin), 0);
+                break;
+            case RISING:
+                change_bit32(&(gpio_ptr->INTTYPE_16_31), 2 * (pin_cfg->pin) + 1, 0);
+                change_bit32(&(gpio_ptr->INTTYPE_16_31), 2 * (pin_cfg->pin), 1);
+                break;
+            case BOTH:
+                change_bit32(&(gpio_ptr->INTTYPE_16_31), 2 * (pin_cfg->pin) + 1, 1);
+                change_bit32(&(gpio_ptr->INTTYPE_16_31), 2 * (pin_cfg->pin), 0);
+                break;
+            case RFU:
+                change_bit32(&(gpio_ptr->INTTYPE_16_31), 2 * (pin_cfg->pin) + 1, 1);
+                change_bit32(&(gpio_ptr->INTTYPE_16_31), 2 * (pin_cfg->pin), 1);
+                break;
+            }
+        }
+    }
 }
 
 void HAL_GPIO_reset_pin(uint32_t pin);
@@ -74,5 +120,3 @@ void HAL_GPIO_set_pin(uint32_t pin);
 void HAL_GPIO_clear_pin(uint32_t pin);
 
 PIN_STATE HAL_GPIO_read_pin(uint32_t pin);
-
-

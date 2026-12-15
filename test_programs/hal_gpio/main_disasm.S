@@ -29,7 +29,7 @@ Disassembly of section .text:
 00000040 <_main_call>:
   40:	00000513          	li	a0,0
   44:	00000593          	li	a1,0
-  48:	134000ef          	jal	17c <main>
+  48:	1a4000ef          	jal	1ec <main>
 
 0000004c <_endless_loop>:
   4c:	0000006f          	j	4c <_endless_loop>
@@ -97,56 +97,411 @@ Disassembly of section .text:
  134:	01010113          	add	sp,sp,16
  138:	00008067          	ret
 
-0000013c <delay>:
- 13c:	fe010113          	add	sp,sp,-32
- 140:	00812e23          	sw	s0,28(sp)
- 144:	02010413          	add	s0,sp,32
- 148:	fe042623          	sw	zero,-20(s0)
- 14c:	0100006f          	j	15c <delay+0x20>
- 150:	fec42783          	lw	a5,-20(s0)
- 154:	00178793          	add	a5,a5,1
- 158:	fef42623          	sw	a5,-20(s0)
- 15c:	fec42703          	lw	a4,-20(s0)
- 160:	1f300793          	li	a5,499
- 164:	fee7d6e3          	bge	a5,a4,150 <delay+0x14>
- 168:	00000013          	nop
- 16c:	00000013          	nop
- 170:	01c12403          	lw	s0,28(sp)
- 174:	02010113          	add	sp,sp,32
- 178:	00008067          	ret
+0000013c <gpio_init_pin5>:
+ 13c:	fd010113          	add	sp,sp,-48
+ 140:	02112623          	sw	ra,44(sp)
+ 144:	02812423          	sw	s0,40(sp)
+ 148:	03010413          	add	s0,sp,48
+ 14c:	fc042a23          	sw	zero,-44(s0)
+ 150:	fc042c23          	sw	zero,-40(s0)
+ 154:	fc042e23          	sw	zero,-36(s0)
+ 158:	fe042023          	sw	zero,-32(s0)
+ 15c:	fe042223          	sw	zero,-28(s0)
+ 160:	fe042423          	sw	zero,-24(s0)
+ 164:	fe042623          	sw	zero,-20(s0)
+ 168:	00500793          	li	a5,5
+ 16c:	fcf42a23          	sw	a5,-44(s0)
+ 170:	00100793          	li	a5,1
+ 174:	fcf42c23          	sw	a5,-40(s0)
+ 178:	fc042e23          	sw	zero,-36(s0)
+ 17c:	00100793          	li	a5,1
+ 180:	fef42423          	sw	a5,-24(s0)
+ 184:	00100793          	li	a5,1
+ 188:	fef42623          	sw	a5,-20(s0)
+ 18c:	fd440793          	add	a5,s0,-44
+ 190:	00078513          	mv	a0,a5
+ 194:	15c000ef          	jal	2f0 <HAL_GPIO_init_pin>
+ 198:	00000013          	nop
+ 19c:	02c12083          	lw	ra,44(sp)
+ 1a0:	02812403          	lw	s0,40(sp)
+ 1a4:	03010113          	add	sp,sp,48
+ 1a8:	00008067          	ret
 
-0000017c <main>:
- 17c:	fe010113          	add	sp,sp,-32
- 180:	00112e23          	sw	ra,28(sp)
- 184:	00812c23          	sw	s0,24(sp)
- 188:	02010413          	add	s0,sp,32
- 18c:	fe042623          	sw	zero,-20(s0)
- 190:	0380006f          	j	1c8 <main+0x4c>
- 194:	00100793          	li	a5,1
- 198:	fef42223          	sw	a5,-28(s0)
- 19c:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
- 1a0:	0047a683          	lw	a3,4(a5)
- 1a4:	fec42783          	lw	a5,-20(s0)
- 1a8:	fe442703          	lw	a4,-28(s0)
- 1ac:	00f71733          	sll	a4,a4,a5
- 1b0:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
- 1b4:	00e6e733          	or	a4,a3,a4
- 1b8:	00e7a223          	sw	a4,4(a5)
- 1bc:	fec42783          	lw	a5,-20(s0)
- 1c0:	00178793          	add	a5,a5,1
- 1c4:	fef42623          	sw	a5,-20(s0)
- 1c8:	fec42703          	lw	a4,-20(s0)
- 1cc:	01f00793          	li	a5,31
- 1d0:	fce7d2e3          	bge	a5,a4,194 <main+0x18>
- 1d4:	f69ff0ef          	jal	13c <delay>
- 1d8:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
- 1dc:	0047a783          	lw	a5,4(a5)
- 1e0:	fef42423          	sw	a5,-24(s0)
- 1e4:	00000013          	nop
- 1e8:	01c12083          	lw	ra,28(sp)
- 1ec:	01812403          	lw	s0,24(sp)
- 1f0:	02010113          	add	sp,sp,32
- 1f4:	00008067          	ret
+000001ac <delay>:
+ 1ac:	fe010113          	add	sp,sp,-32
+ 1b0:	00812e23          	sw	s0,28(sp)
+ 1b4:	02010413          	add	s0,sp,32
+ 1b8:	fe042623          	sw	zero,-20(s0)
+ 1bc:	0100006f          	j	1cc <delay+0x20>
+ 1c0:	fec42783          	lw	a5,-20(s0)
+ 1c4:	00178793          	add	a5,a5,1
+ 1c8:	fef42623          	sw	a5,-20(s0)
+ 1cc:	fec42703          	lw	a4,-20(s0)
+ 1d0:	1f300793          	li	a5,499
+ 1d4:	fee7d6e3          	bge	a5,a4,1c0 <delay+0x14>
+ 1d8:	00000013          	nop
+ 1dc:	00000013          	nop
+ 1e0:	01c12403          	lw	s0,28(sp)
+ 1e4:	02010113          	add	sp,sp,32
+ 1e8:	00008067          	ret
+
+000001ec <main>:
+ 1ec:	ff010113          	add	sp,sp,-16
+ 1f0:	00112623          	sw	ra,12(sp)
+ 1f4:	00812423          	sw	s0,8(sp)
+ 1f8:	01010413          	add	s0,sp,16
+ 1fc:	f41ff0ef          	jal	13c <gpio_init_pin5>
+ 200:	00000013          	nop
+ 204:	00c12083          	lw	ra,12(sp)
+ 208:	00812403          	lw	s0,8(sp)
+ 20c:	01010113          	add	sp,sp,16
+ 210:	00008067          	ret
+
+00000214 <get_bit_status>:
+ 214:	fd010113          	add	sp,sp,-48
+ 218:	02812623          	sw	s0,44(sp)
+ 21c:	03010413          	add	s0,sp,48
+ 220:	fca42e23          	sw	a0,-36(s0)
+ 224:	fcb42c23          	sw	a1,-40(s0)
+ 228:	fdc42783          	lw	a5,-36(s0)
+ 22c:	0007a703          	lw	a4,0(a5)
+ 230:	fd842783          	lw	a5,-40(s0)
+ 234:	00100693          	li	a3,1
+ 238:	00f697b3          	sll	a5,a3,a5
+ 23c:	00f777b3          	and	a5,a4,a5
+ 240:	fef42623          	sw	a5,-20(s0)
+ 244:	fec42783          	lw	a5,-20(s0)
+ 248:	00078513          	mv	a0,a5
+ 24c:	02c12403          	lw	s0,44(sp)
+ 250:	03010113          	add	sp,sp,48
+ 254:	00008067          	ret
+
+00000258 <change_bit32>:
+ 258:	fd010113          	add	sp,sp,-48
+ 25c:	02112623          	sw	ra,44(sp)
+ 260:	02812423          	sw	s0,40(sp)
+ 264:	03010413          	add	s0,sp,48
+ 268:	fca42e23          	sw	a0,-36(s0)
+ 26c:	fcb42c23          	sw	a1,-40(s0)
+ 270:	00060793          	mv	a5,a2
+ 274:	fcf40ba3          	sb	a5,-41(s0)
+ 278:	fd744783          	lbu	a5,-41(s0)
+ 27c:	02078463          	beqz	a5,2a4 <_stack_size+0x24>
+ 280:	fdc42783          	lw	a5,-36(s0)
+ 284:	0007a703          	lw	a4,0(a5)
+ 288:	fd842783          	lw	a5,-40(s0)
+ 28c:	00100693          	li	a3,1
+ 290:	00f697b3          	sll	a5,a3,a5
+ 294:	00f76733          	or	a4,a4,a5
+ 298:	fdc42783          	lw	a5,-36(s0)
+ 29c:	00e7a023          	sw	a4,0(a5)
+ 2a0:	03c0006f          	j	2dc <_stack_size+0x5c>
+ 2a4:	fd842583          	lw	a1,-40(s0)
+ 2a8:	fdc42503          	lw	a0,-36(s0)
+ 2ac:	f69ff0ef          	jal	214 <get_bit_status>
+ 2b0:	fea42623          	sw	a0,-20(s0)
+ 2b4:	fec42783          	lw	a5,-20(s0)
+ 2b8:	02078263          	beqz	a5,2dc <_stack_size+0x5c>
+ 2bc:	fdc42783          	lw	a5,-36(s0)
+ 2c0:	0007a703          	lw	a4,0(a5)
+ 2c4:	fd842783          	lw	a5,-40(s0)
+ 2c8:	00100693          	li	a3,1
+ 2cc:	00f697b3          	sll	a5,a3,a5
+ 2d0:	00f74733          	xor	a4,a4,a5
+ 2d4:	fdc42783          	lw	a5,-36(s0)
+ 2d8:	00e7a023          	sw	a4,0(a5)
+ 2dc:	00000013          	nop
+ 2e0:	02c12083          	lw	ra,44(sp)
+ 2e4:	02812403          	lw	s0,40(sp)
+ 2e8:	03010113          	add	sp,sp,48
+ 2ec:	00008067          	ret
+
+000002f0 <HAL_GPIO_init_pin>:
+ 2f0:	fe010113          	add	sp,sp,-32
+ 2f4:	00112e23          	sw	ra,28(sp)
+ 2f8:	00812c23          	sw	s0,24(sp)
+ 2fc:	02010413          	add	s0,sp,32
+ 300:	fea42623          	sw	a0,-20(s0)
+ 304:	fec42783          	lw	a5,-20(s0)
+ 308:	0047a703          	lw	a4,4(a5)
+ 30c:	00100793          	li	a5,1
+ 310:	02f71463          	bne	a4,a5,338 <HAL_GPIO_init_pin+0x48>
+ 314:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 318:	00078713          	mv	a4,a5
+ 31c:	fec42783          	lw	a5,-20(s0)
+ 320:	0007a783          	lw	a5,0(a5)
+ 324:	00100613          	li	a2,1
+ 328:	00078593          	mv	a1,a5
+ 32c:	00070513          	mv	a0,a4
+ 330:	f29ff0ef          	jal	258 <change_bit32>
+ 334:	0300006f          	j	364 <HAL_GPIO_init_pin+0x74>
+ 338:	fec42783          	lw	a5,-20(s0)
+ 33c:	0047a783          	lw	a5,4(a5)
+ 340:	02079263          	bnez	a5,364 <HAL_GPIO_init_pin+0x74>
+ 344:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 348:	00078713          	mv	a4,a5
+ 34c:	fec42783          	lw	a5,-20(s0)
+ 350:	0007a783          	lw	a5,0(a5)
+ 354:	00000613          	li	a2,0
+ 358:	00078593          	mv	a1,a5
+ 35c:	00070513          	mv	a0,a4
+ 360:	ef9ff0ef          	jal	258 <change_bit32>
+ 364:	fec42783          	lw	a5,-20(s0)
+ 368:	0087a783          	lw	a5,8(a5)
+ 36c:	02079463          	bnez	a5,394 <HAL_GPIO_init_pin+0xa4>
+ 370:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 374:	00478713          	add	a4,a5,4
+ 378:	fec42783          	lw	a5,-20(s0)
+ 37c:	0007a783          	lw	a5,0(a5)
+ 380:	00100613          	li	a2,1
+ 384:	00078593          	mv	a1,a5
+ 388:	00070513          	mv	a0,a4
+ 38c:	ecdff0ef          	jal	258 <change_bit32>
+ 390:	0340006f          	j	3c4 <HAL_GPIO_init_pin+0xd4>
+ 394:	fec42783          	lw	a5,-20(s0)
+ 398:	0087a703          	lw	a4,8(a5)
+ 39c:	00100793          	li	a5,1
+ 3a0:	02f71263          	bne	a4,a5,3c4 <HAL_GPIO_init_pin+0xd4>
+ 3a4:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 3a8:	00478713          	add	a4,a5,4
+ 3ac:	fec42783          	lw	a5,-20(s0)
+ 3b0:	0007a783          	lw	a5,0(a5)
+ 3b4:	00000613          	li	a2,0
+ 3b8:	00078593          	mv	a1,a5
+ 3bc:	00070513          	mv	a0,a4
+ 3c0:	e99ff0ef          	jal	258 <change_bit32>
+ 3c4:	fec42783          	lw	a5,-20(s0)
+ 3c8:	0147a703          	lw	a4,20(a5)
+ 3cc:	00100793          	li	a5,1
+ 3d0:	02f71463          	bne	a4,a5,3f8 <HAL_GPIO_init_pin+0x108>
+ 3d4:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 3d8:	01878713          	add	a4,a5,24
+ 3dc:	fec42783          	lw	a5,-20(s0)
+ 3e0:	0007a783          	lw	a5,0(a5)
+ 3e4:	00100613          	li	a2,1
+ 3e8:	00078593          	mv	a1,a5
+ 3ec:	00070513          	mv	a0,a4
+ 3f0:	e69ff0ef          	jal	258 <change_bit32>
+ 3f4:	0300006f          	j	424 <HAL_GPIO_init_pin+0x134>
+ 3f8:	fec42783          	lw	a5,-20(s0)
+ 3fc:	0147a783          	lw	a5,20(a5)
+ 400:	02079263          	bnez	a5,424 <HAL_GPIO_init_pin+0x134>
+ 404:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 408:	01878713          	add	a4,a5,24
+ 40c:	fec42783          	lw	a5,-20(s0)
+ 410:	0007a783          	lw	a5,0(a5)
+ 414:	00000613          	li	a2,0
+ 418:	00078593          	mv	a1,a5
+ 41c:	00070513          	mv	a0,a4
+ 420:	e39ff0ef          	jal	258 <change_bit32>
+ 424:	fec42783          	lw	a5,-20(s0)
+ 428:	0147a783          	lw	a5,20(a5)
+ 42c:	32078263          	beqz	a5,750 <_stack_ptr+0x1d0>
+ 430:	fec42783          	lw	a5,-20(s0)
+ 434:	0007a703          	lw	a4,0(a5)
+ 438:	00f00793          	li	a5,15
+ 43c:	16e7ee63          	bltu	a5,a4,5b8 <_stack_ptr+0x38>
+ 440:	fec42783          	lw	a5,-20(s0)
+ 444:	0187a783          	lw	a5,24(a5)
+ 448:	00300713          	li	a4,3
+ 44c:	10e78e63          	beq	a5,a4,568 <HAL_GPIO_init_pin+0x278>
+ 450:	00300713          	li	a4,3
+ 454:	2ef76e63          	bltu	a4,a5,750 <_stack_ptr+0x1d0>
+ 458:	00200713          	li	a4,2
+ 45c:	0ae78e63          	beq	a5,a4,518 <HAL_GPIO_init_pin+0x228>
+ 460:	00200713          	li	a4,2
+ 464:	2ef76663          	bltu	a4,a5,750 <_stack_ptr+0x1d0>
+ 468:	00078863          	beqz	a5,478 <HAL_GPIO_init_pin+0x188>
+ 46c:	00100713          	li	a4,1
+ 470:	04e78c63          	beq	a5,a4,4c8 <HAL_GPIO_init_pin+0x1d8>
+ 474:	2dc0006f          	j	750 <_stack_ptr+0x1d0>
+ 478:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 47c:	01c78713          	add	a4,a5,28
+ 480:	fec42783          	lw	a5,-20(s0)
+ 484:	0007a783          	lw	a5,0(a5)
+ 488:	00179793          	sll	a5,a5,0x1
+ 48c:	00178793          	add	a5,a5,1
+ 490:	00000613          	li	a2,0
+ 494:	00078593          	mv	a1,a5
+ 498:	00070513          	mv	a0,a4
+ 49c:	dbdff0ef          	jal	258 <change_bit32>
+ 4a0:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 4a4:	01c78713          	add	a4,a5,28
+ 4a8:	fec42783          	lw	a5,-20(s0)
+ 4ac:	0007a783          	lw	a5,0(a5)
+ 4b0:	00179793          	sll	a5,a5,0x1
+ 4b4:	00000613          	li	a2,0
+ 4b8:	00078593          	mv	a1,a5
+ 4bc:	00070513          	mv	a0,a4
+ 4c0:	d99ff0ef          	jal	258 <change_bit32>
+ 4c4:	28c0006f          	j	750 <_stack_ptr+0x1d0>
+ 4c8:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 4cc:	01c78713          	add	a4,a5,28
+ 4d0:	fec42783          	lw	a5,-20(s0)
+ 4d4:	0007a783          	lw	a5,0(a5)
+ 4d8:	00179793          	sll	a5,a5,0x1
+ 4dc:	00178793          	add	a5,a5,1
+ 4e0:	00000613          	li	a2,0
+ 4e4:	00078593          	mv	a1,a5
+ 4e8:	00070513          	mv	a0,a4
+ 4ec:	d6dff0ef          	jal	258 <change_bit32>
+ 4f0:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 4f4:	01c78713          	add	a4,a5,28
+ 4f8:	fec42783          	lw	a5,-20(s0)
+ 4fc:	0007a783          	lw	a5,0(a5)
+ 500:	00179793          	sll	a5,a5,0x1
+ 504:	00100613          	li	a2,1
+ 508:	00078593          	mv	a1,a5
+ 50c:	00070513          	mv	a0,a4
+ 510:	d49ff0ef          	jal	258 <change_bit32>
+ 514:	23c0006f          	j	750 <_stack_ptr+0x1d0>
+ 518:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 51c:	01c78713          	add	a4,a5,28
+ 520:	fec42783          	lw	a5,-20(s0)
+ 524:	0007a783          	lw	a5,0(a5)
+ 528:	00179793          	sll	a5,a5,0x1
+ 52c:	00178793          	add	a5,a5,1
+ 530:	00100613          	li	a2,1
+ 534:	00078593          	mv	a1,a5
+ 538:	00070513          	mv	a0,a4
+ 53c:	d1dff0ef          	jal	258 <change_bit32>
+ 540:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 544:	01c78713          	add	a4,a5,28
+ 548:	fec42783          	lw	a5,-20(s0)
+ 54c:	0007a783          	lw	a5,0(a5)
+ 550:	00179793          	sll	a5,a5,0x1
+ 554:	00000613          	li	a2,0
+ 558:	00078593          	mv	a1,a5
+ 55c:	00070513          	mv	a0,a4
+ 560:	cf9ff0ef          	jal	258 <change_bit32>
+ 564:	1ec0006f          	j	750 <_stack_ptr+0x1d0>
+ 568:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 56c:	01c78713          	add	a4,a5,28
+ 570:	fec42783          	lw	a5,-20(s0)
+ 574:	0007a783          	lw	a5,0(a5)
+ 578:	00179793          	sll	a5,a5,0x1
+ 57c:	00178793          	add	a5,a5,1
+ 580:	00100613          	li	a2,1
+ 584:	00078593          	mv	a1,a5
+ 588:	00070513          	mv	a0,a4
+ 58c:	ccdff0ef          	jal	258 <change_bit32>
+ 590:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 594:	01c78713          	add	a4,a5,28
+ 598:	fec42783          	lw	a5,-20(s0)
+ 59c:	0007a783          	lw	a5,0(a5)
+ 5a0:	00179793          	sll	a5,a5,0x1
+ 5a4:	00100613          	li	a2,1
+ 5a8:	00078593          	mv	a1,a5
+ 5ac:	00070513          	mv	a0,a4
+ 5b0:	ca9ff0ef          	jal	258 <change_bit32>
+ 5b4:	19c0006f          	j	750 <_stack_ptr+0x1d0>
+ 5b8:	fec42783          	lw	a5,-20(s0)
+ 5bc:	0007a703          	lw	a4,0(a5)
+ 5c0:	00f00793          	li	a5,15
+ 5c4:	18e7f663          	bgeu	a5,a4,750 <_stack_ptr+0x1d0>
+ 5c8:	fec42783          	lw	a5,-20(s0)
+ 5cc:	0007a703          	lw	a4,0(a5)
+ 5d0:	01f00793          	li	a5,31
+ 5d4:	16e7ee63          	bltu	a5,a4,750 <_stack_ptr+0x1d0>
+ 5d8:	fec42783          	lw	a5,-20(s0)
+ 5dc:	0187a783          	lw	a5,24(a5)
+ 5e0:	00300713          	li	a4,3
+ 5e4:	10e78e63          	beq	a5,a4,700 <_stack_ptr+0x180>
+ 5e8:	00300713          	li	a4,3
+ 5ec:	16f76263          	bltu	a4,a5,750 <_stack_ptr+0x1d0>
+ 5f0:	00200713          	li	a4,2
+ 5f4:	0ae78e63          	beq	a5,a4,6b0 <_stack_ptr+0x130>
+ 5f8:	00200713          	li	a4,2
+ 5fc:	14f76a63          	bltu	a4,a5,750 <_stack_ptr+0x1d0>
+ 600:	00078863          	beqz	a5,610 <_stack_ptr+0x90>
+ 604:	00100713          	li	a4,1
+ 608:	04e78c63          	beq	a5,a4,660 <_stack_ptr+0xe0>
+ 60c:	1440006f          	j	750 <_stack_ptr+0x1d0>
+ 610:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 614:	02078713          	add	a4,a5,32
+ 618:	fec42783          	lw	a5,-20(s0)
+ 61c:	0007a783          	lw	a5,0(a5)
+ 620:	00179793          	sll	a5,a5,0x1
+ 624:	00178793          	add	a5,a5,1
+ 628:	00000613          	li	a2,0
+ 62c:	00078593          	mv	a1,a5
+ 630:	00070513          	mv	a0,a4
+ 634:	c25ff0ef          	jal	258 <change_bit32>
+ 638:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 63c:	02078713          	add	a4,a5,32
+ 640:	fec42783          	lw	a5,-20(s0)
+ 644:	0007a783          	lw	a5,0(a5)
+ 648:	00179793          	sll	a5,a5,0x1
+ 64c:	00000613          	li	a2,0
+ 650:	00078593          	mv	a1,a5
+ 654:	00070513          	mv	a0,a4
+ 658:	c01ff0ef          	jal	258 <change_bit32>
+ 65c:	0f40006f          	j	750 <_stack_ptr+0x1d0>
+ 660:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 664:	02078713          	add	a4,a5,32
+ 668:	fec42783          	lw	a5,-20(s0)
+ 66c:	0007a783          	lw	a5,0(a5)
+ 670:	00179793          	sll	a5,a5,0x1
+ 674:	00178793          	add	a5,a5,1
+ 678:	00000613          	li	a2,0
+ 67c:	00078593          	mv	a1,a5
+ 680:	00070513          	mv	a0,a4
+ 684:	bd5ff0ef          	jal	258 <change_bit32>
+ 688:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 68c:	02078713          	add	a4,a5,32
+ 690:	fec42783          	lw	a5,-20(s0)
+ 694:	0007a783          	lw	a5,0(a5)
+ 698:	00179793          	sll	a5,a5,0x1
+ 69c:	00100613          	li	a2,1
+ 6a0:	00078593          	mv	a1,a5
+ 6a4:	00070513          	mv	a0,a4
+ 6a8:	bb1ff0ef          	jal	258 <change_bit32>
+ 6ac:	0a40006f          	j	750 <_stack_ptr+0x1d0>
+ 6b0:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 6b4:	02078713          	add	a4,a5,32
+ 6b8:	fec42783          	lw	a5,-20(s0)
+ 6bc:	0007a783          	lw	a5,0(a5)
+ 6c0:	00179793          	sll	a5,a5,0x1
+ 6c4:	00178793          	add	a5,a5,1
+ 6c8:	00100613          	li	a2,1
+ 6cc:	00078593          	mv	a1,a5
+ 6d0:	00070513          	mv	a0,a4
+ 6d4:	b85ff0ef          	jal	258 <change_bit32>
+ 6d8:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 6dc:	02078713          	add	a4,a5,32
+ 6e0:	fec42783          	lw	a5,-20(s0)
+ 6e4:	0007a783          	lw	a5,0(a5)
+ 6e8:	00179793          	sll	a5,a5,0x1
+ 6ec:	00000613          	li	a2,0
+ 6f0:	00078593          	mv	a1,a5
+ 6f4:	00070513          	mv	a0,a4
+ 6f8:	b61ff0ef          	jal	258 <change_bit32>
+ 6fc:	0540006f          	j	750 <_stack_ptr+0x1d0>
+ 700:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 704:	02078713          	add	a4,a5,32
+ 708:	fec42783          	lw	a5,-20(s0)
+ 70c:	0007a783          	lw	a5,0(a5)
+ 710:	00179793          	sll	a5,a5,0x1
+ 714:	00178793          	add	a5,a5,1
+ 718:	00100613          	li	a2,1
+ 71c:	00078593          	mv	a1,a5
+ 720:	00070513          	mv	a0,a4
+ 724:	b35ff0ef          	jal	258 <change_bit32>
+ 728:	01c02783          	lw	a5,28(zero) # 1c <gpio_ptr>
+ 72c:	02078713          	add	a4,a5,32
+ 730:	fec42783          	lw	a5,-20(s0)
+ 734:	0007a783          	lw	a5,0(a5)
+ 738:	00179793          	sll	a5,a5,0x1
+ 73c:	00100613          	li	a2,1
+ 740:	00078593          	mv	a1,a5
+ 744:	00070513          	mv	a0,a4
+ 748:	b11ff0ef          	jal	258 <change_bit32>
+ 74c:	00000013          	nop
+ 750:	00000013          	nop
+ 754:	01c12083          	lw	ra,28(sp)
+ 758:	01812403          	lw	s0,24(sp)
+ 75c:	02010113          	add	sp,sp,32
+ 760:	00008067          	ret
 
 Disassembly of section .data:
 
@@ -229,7 +584,7 @@ Disassembly of section .riscv.attributes:
   18:	7032                	.insn	2, 0x7032
   1a:	5f31                	.insn	2, 0x5f31
   1c:	697a                	.insn	2, 0x697a
-  1e:	32727363          	bgeu	tp,t2,344 <_stack_size+0xc4>
+  1e:	32727363          	bgeu	tp,t2,344 <HAL_GPIO_init_pin+0x54>
   22:	3070                	.insn	2, 0x3070
   24:	0800                	.insn	2, 0x0800
   26:	0a01                	.insn	2, 0x0a01

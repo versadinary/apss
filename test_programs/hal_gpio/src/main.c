@@ -1,10 +1,20 @@
 #include "main.h"
 
-extern struct GPIO_HANDLE *const gpio_ptr;
-
 void int_handler()
 {
 
+}
+
+void gpio_init_pin5()
+{
+    GPIO_pin_cfg gpio_cfg5 = {0};
+    gpio_cfg5.pin = 5;
+    gpio_cfg5.direction = OUTPUT;
+    gpio_cfg5.enabled = CLK_ENABLED;
+    gpio_cfg5.interruption_enabled = 1;
+    gpio_cfg5.interruption_type = RISING;
+
+    HAL_GPIO_init_pin(&gpio_cfg5);
 }
 
 void delay()
@@ -14,15 +24,7 @@ void delay()
 
 void main(void)
 {
-    uint32_t read_data_gpio;
-    for (int i = 0; i < 32; i++)
-    {
-        uint32_t mask = 1;
-        gpio_ptr->GPIOEN_00_31 |= (mask << i);
-    }
+    gpio_init_pin5();
 
-    delay();
-    
-    read_data_gpio = gpio_ptr->GPIOEN_00_31;
 
 }

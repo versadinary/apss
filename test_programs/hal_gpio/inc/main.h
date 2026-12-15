@@ -4,4 +4,6 @@
 
 void main(void);
 
+void gpio_init();
+
 void int_handler();

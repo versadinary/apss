@@ -6,7 +6,7 @@ OBJDUMP =   $(CC_PATH)/$(CC_PREFIX)-objdump
 OBJCOPY =   $(CC_PATH)/$(CC_PREFIX)-objcopy
 SIZE    =   $(CC_PATH)/$(CC_PREFIX)-size
 
-OBJS = src/startup.o src/main.o src/platform.o
+OBJS = src/startup.o src/main.o src/platform.o src/hal_gpio.o
 
 LINK_SCRIPT = linker_script.ld
 OUTPUT      = main

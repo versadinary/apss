@@ -8,10 +8,9 @@
 // enable/disable interrupts for each individual port 
 // interrupt type for each port: falling, rising, rising & falling or RFU
 // interruption line is 1 until register is read
-
+#pragma once 
 #include <stdint.h>
 #include "hal_sys.h"
-#include "platform.h"
 
 typedef struct
 {
@@ -24,13 +23,17 @@ typedef struct
   uint32_t interruption_type;
 } GPIO_pin_cfg;
 
-typedef enum { INPUT = 0, OUTPUT = 1 } GPIO_DIRECTIONS;
+typedef enum { INPUT = 0, OUTPUT = 1 } GPIO_DIRECTIONS; 
 
-typedef enum { CLK_ENABLED=0, CLK_DISABLED=1 } GPIO_CLK_STATUS;
+typedef enum { CLK_ENABLED=0, CLK_DISABLED=1 } GPIO_CLK_STATUS; 
 
 typedef enum { FALLING=0, RISING=1, BOTH=2, RFU=3 } GPIO_INTERRUPTION_TYPE; 
 
 typedef enum { CLEAR=0, SET=1 } PIN_STATE;
+
+uint32_t get_bit_status(volatile const uint32_t *vector, uint32_t position);
+
+void change_bit32(volatile uint32_t *vector, uint32_t position, uint8_t set_status);
 
 void HAL_GPIO_init_pin(GPIO_pin_cfg *pin_cfg);
 
