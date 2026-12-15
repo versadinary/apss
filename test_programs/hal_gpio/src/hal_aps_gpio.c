@@ -150,7 +150,7 @@ void hal_gpio_output_set(uint32_t value)
     gpio_ptr->PADOUT_00_31 = value;
 }
 
-uint32_t hal_gpio_read_output()
+uint32_t hal_gpio_read_output_pins()
 {
     uint32_t pins_value;
     pins_value = gpio_ptr->PADOUT_00_31;
@@ -176,14 +176,14 @@ void hal_gpio_clear_pin(uint32_t pin)
 
 }
 
-uint32_t hal_gpio_read_pins()
+uint32_t hal_gpio_read_input_pins()
 {
     uint32_t values; 
     values = gpio_ptr->PADIN_00_31;
     return values;
 }
 
-PIN_STATE hal_gpio_read_pin(uint32_t pin)
+PIN_STATE hal_gpio_read_input_pin(uint32_t pin)
 {
     uint32_t value;
     value = get_bit_status(&(gpio_ptr->PADIN_00_31), pin);
@@ -214,3 +214,17 @@ void hal_gpio_toggle_pin(uint32_t pin)
     }
 }
 
+uint32_t read_interruption_status()
+{
+    uint32_t register_data;
+    register_data = gpio_ptr->INTSTATUS_00_31;
+    return register_data;
+}
+
+uint32_t read_interruption_status_pin(uint32_t pin)
+{
+    uint32_t value;
+    value = get_bit_status(&(gpio_ptr->INTSTATUS_00_31), pin);
+    value = value >> pin;
+    return value;
+}

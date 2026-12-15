@@ -43,7 +43,7 @@ void hal_gpio_reset_controller();
 
 void hal_gpio_output_set(uint32_t value);
 
-uint32_t hal_gpio_read_output();
+uint32_t hal_gpio_read_output_pins();
 
 PIN_STATE hal_gpio_read_output_pin(uint32_t pin);
 
@@ -51,10 +51,14 @@ void hal_gpio_set_pin(uint32_t pin);
 
 void hal_gpio_clear_pin(uint32_t pin);
 
-uint32_t hal_gpio_read_pins();
+uint32_t hal_gpio_read_input_pins();
 
 PIN_STATE hal_gpio_read_pin(uint32_t pin);
 
 void hal_gpio_write_pin(uint32_t pin, PIN_STATE state);
 
 void hal_gpio_toggle_pin(uint32_t pin);
+
+uint32_t read_interruption_status();
+
+uint32_t read_interruption_status_pin(uint32_t pin);

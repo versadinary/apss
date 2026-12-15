@@ -17,15 +17,18 @@ void gpio_init_pins()
 {
     for (int i = 0; i < PINS_AMNT; i++)
     {
-        GPIO_pin_cfg gpio_cfg5 = {0};
-        gpio_cfg5.pin = GPIO_pins[i];
-        gpio_cfg5.direction = OUTPUT;
-        gpio_cfg5.enabled = CLK_ENABLED;
-        gpio_cfg5.interruption_enabled = 0;
+        GPIO_pin_cfg gpio_cfg = {0};
+        gpio_cfg.pin = GPIO_pins[i];
+        gpio_cfg.direction = INPUT;
+        gpio_cfg.enabled = CLK_ENABLED;
+        gpio_cfg.interruption_enabled = 1;
+        gpio_cfg.interruption_type = RISING;
 
-        hal_gpio_init_pin(&gpio_cfg5);
+        hal_gpio_init_pin(&gpio_cfg);
     }
 }
+
+
 
 void delay()
 {
@@ -35,14 +38,9 @@ void delay()
 void main(void)
 {
     gpio_init_pins();
-    PIN_STATE read_gpio_pin;
 
     while (1)
     {
-        for (int i = 0; i < PINS_AMNT; i++)
-        {
-            hal_gpio_toggle_pin(GPIO_pins[i]);
-        }
-        delay();
+        led_ptr->value = gpio_interruption_status;
     }
 }

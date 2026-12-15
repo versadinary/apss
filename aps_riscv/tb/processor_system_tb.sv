@@ -30,7 +30,12 @@ initial begin
 
    // main testbench logic
    finish_programming();
-    
+   repeat (50000) @ (posedge clk_i);
+   DUT.gpio_in = 1;
+   repeat(20000) @ (posedge clk_i);
+   DUT.gpio_in = 3;
+   repeat(20000) @ (posedge clk_i);
+   DUT.gpio_in = 5;
 end
 
 initial begin
